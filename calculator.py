@@ -78,7 +78,26 @@ def clear_memory() -> None:
     print("Memory cleared: 0.0")
 
 
+import sys
+
+
 def main() -> None:
+    # Check for command-line arguments
+    if len(sys.argv) == 4:
+        try:
+            num1 = float(sys.argv[1])
+            operator = sys.argv[2]
+            num2 = float(sys.argv[3])
+            result = calculate(num1, num2, operator)
+            print(f"Result: {result}")
+            return
+        except ZeroDivisionError as err:
+            print(f"Math error: {err}")
+            return
+        except ValueError as err:
+            print(f"Input error: {err}")
+            return
+
     print("Scientific Calculator (+, -, *, /) with Memory — type 'q' to quit")
     print("Scientific functions: 'sin', 'cos', 'tan', 'sqrt', 'log', 'ln', 'inv', 'sq2'")
 
