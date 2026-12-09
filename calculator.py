@@ -13,6 +13,42 @@ def calculate(a: float, b: float, operator: str) -> float:
         raise ValueError(f"Unsupported operator: '{operator}'")
 
 
+def scientific_calculate(func_name: str, value: float) -> float:
+    """Perform a single-value scientific operation."""
+    if func_name == "sin":
+        import math
+        return math.sin(value)
+    elif func_name == "cos":
+        import math
+        return math.cos(value)
+    elif func_name == "tan":
+        import math
+        return math.tan(value)
+    elif func_name == "sqrt":
+        if value < 0:
+            raise ValueError("Cannot calculate square root of negative number.")
+        import math
+        return math.sqrt(value)
+    elif func_name == "log":
+        if value <= 0:
+            raise ValueError("Cannot calculate log of non-positive number.")
+        import math
+        return math.log10(value)
+    elif func_name == "ln":
+        if value <= 0:
+            raise ValueError("Cannot calculate natural log of non-positive number.")
+        import math
+        return math.log(value)
+    elif func_name == "pow":
+        return value ** 2
+    elif func_name == "inv":
+        if value == 0:
+            raise ZeroDivisionError("Cannot calculate reciprocal of zero.")
+        return 1.0 / value
+    else:
+        raise ValueError(f"Unsupported scientific function: '{func_name}'")
+
+
 MEMORY = 0.0  # Global memory storage
 
 
@@ -43,10 +79,11 @@ def clear_memory() -> None:
 
 
 def main() -> None:
-    print("Simple Calculator (+, -, *, /) with Memory — type 'q' to quit")
+    print("Scientific Calculator (+, -, *, /) with Memory — type 'q' to quit")
+    print("Scientific functions: 'sin', 'cos', 'tan', 'sqrt', 'log', 'ln', 'inv', 'sq2'")
 
     while True:
-        first_input = input("\nEnter first number (or 'm+' to save current result, 'mr' to recall memory, 'mc' to clear): ").strip()
+        first_input = input("\nEnter first number (or 'm+' to save current result, 'mr' to recall memory, 'mc' to clear, or 'f' for function): ").strip()
         if first_input.lower() == "q":
             break
         elif first_input.lower() == "m+":
@@ -57,6 +94,15 @@ def main() -> None:
             continue
         elif first_input.lower() == "mc":
             clear_memory()
+            continue
+        elif first_input.lower() == "f":
+            func = input("Enter function name (sin, cos, tan, sqrt, log, ln, inv, sq2): ").strip()
+            if func:
+                try:
+                    result = scientific_calculate(func, 0.0)
+                    print(f"{func}(0) = {result}")
+                except ValueError as e:
+                    print(f"Error: {e}")
             continue
 
         operator = input("Enter operator (+, -, *, /): ").strip()
